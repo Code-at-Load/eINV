@@ -1,101 +1,1326 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en" data-theme="light">
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>eINV - Invoicing &amp; GST Management for Small Businesses</title>
-  <meta name="description" content="eINV provides invoicing, GST management, reporting, customer management, and business features for small businesses.">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-  <link rel="stylesheet" href="site.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>document.documentElement.classList.add('js');</script>
+    <title>eINV-Billing | GST Billing, Quotation, Sales Order &amp; Business Workflow Software</title>
+    <meta name="description"
+        content="eINV-Billing is an integrated business management application for quotations, sales orders, production confirmation, quality approval, GST invoicing, gate passes and direct customer email communication.">
+    <link rel="icon" type="image/png" href="app%20logo%20-%20Copy.png">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <!-- Unified Stylesheet -->
+    <link rel="stylesheet" href="site.css">
 </head>
+
 <body>
-  <header class="header">
-    <div class="container header-inner">
-      <a class="logo" href="#overview" aria-label="eINV Billing home"><span class="logo-wrapper"><img class="logo-image" src="app logo - Copy.png" alt=""></span><span>eINV <span class="accent-text">Billing</span></span></a>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a class="nav-link" href="#overview">Overview</a><a class="nav-link" href="#features">Features</a><a class="nav-link" href="#gallery">Gallery</a><a class="nav-link" href="#pricing">Pricing</a>
-      </nav>
-      <div class="nav-actions">
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme"><i class="bi bi-sun-fill sun-icon" aria-hidden="true"></i><i class="bi bi-moon-fill moon-icon" aria-hidden="true"></i></button>
-        <a class="btn btn-primary btn-sm" href="https://apps.microsoft.com/detail/9n4zt01ps2wr?hl=en-US&amp;gl=IN" target="_blank" rel="noopener noreferrer">Buy Free</a>
-      </div>
+    <!-- Indian Flag Ambient Background with Light Blur -->
+    <div class="flag-bg-blur" hidden aria-hidden="true">
+        <div class="flag-layer"></div>
     </div>
-  </header>
 
-  <main>
+    <!-- Interactive WebGL Background -->
+    <div id="webgl-canvas-container" hidden aria-hidden="true"></div>
+    <!-- Grid pattern background overlay -->
+    <div class="grid-overlay" hidden aria-hidden="true" data-tilt></div>
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor-dot" hidden aria-hidden="true"></div>
+    <div class="custom-cursor-outline" hidden aria-hidden="true"></div>
+
+    <!-- Navigation Header -->
+    <header class="header">
+        <div class="container header-inner">
+        <div class="logo">
+            <div class="logo-wrapper">
+                <img src="app logo - Copy.png" alt="eINV Logo" class="logo-image">
+            </div>
+            <span>eINV <span class="accent-text">Billing</span></span>
+        </div>
+        <nav class="nav-links" aria-label="Main navigation">
+            <a href="#overview" class="nav-link active">Overview</a>
+            <a href="#features" class="nav-link">Features</a>
+            <a href="#business-workflow" class="nav-link">Business Workflow</a>
+            <a href="#gallery" class="nav-link">Gallery</a>
+            <a href="#pricing" class="nav-link">Pricing</a>
+        </nav>
+        <div class="nav-actions">
+            <!-- Theme Toggle Switch -->
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                <span class="toggle-track">
+                    <span class="toggle-thumb">
+                        <i class="bi bi-moon-fill moon-icon"></i>
+                        <i class="bi bi-sun-fill sun-icon"></i>
+                    </span>
+                </span>
+            </button>
+            <a href="https://apps.microsoft.com/detail/9n4zt01ps2wr?hl=en-US&amp;gl=IN" target="_blank" rel="noopener noreferrer"
+                class="btn btn-primary btn-sm">Buy Free</a>
+        </div>
+        </div>
+    </header>
+
+    <!-- SPA VIEW: Overview/Landing View -->
     <div id="overview-view" class="view-panel active">
-      <section id="overview" class="hero">
-        <div class="container billing-container">
-          <div class="billing-content">
-            <h1 class="billing-title">eINV. Clean.<br>Fast. <span class="gradient-text">Secure.</span></h1>
-            <p class="billing-desc">Billing, inventory and GST management, built for your Windows workspace.</p>
-            <div class="billing-actions"><a class="btn btn-primary" href="https://apps.microsoft.com/detail/9n4zt01ps2wr?hl=en-US&amp;gl=IN" target="_blank" rel="noopener noreferrer">Get Free on MS Store</a><a class="btn btn-secondary" href="#features">Explore Features <i class="bi bi-chevron-right" aria-hidden="true"></i></a></div>
-            <p class="release-note"><i class="bi bi-info-circle" aria-hidden="true"></i> The e-Invoice generation feature is currently under development and will be available in a future release.</p>
-          </div>
-          <figure class="product-preview"><img src="Banner-new/Banner-01.png" alt="eINV business dashboard showing monthly sales and billing totals" fetchpriority="high"><figcaption><span>Official Microsoft Store Release</span><img src="app logo - Copy.png" alt="eINV app icon"></figcaption></figure>
-        </div>
-      </section>
+        <!-- Hero Section -->
+        <section id="overview" class="hero-apple">
+            <div class="container billing-container">
+                <div class="billing-content scroll-reveal">
+                    <h1 class="billing-title">Beyond Billing. Complete Business Control.</h1>
+                    <p class="billing-desc">Manage your entire sales cycle — from quotation and customer order to production confirmation, quality approval, GST invoicing and dispatch — through one powerful, integrated business management application.</p>
+                    <ul class="hero-highlights" role="list">
+                        <li>Integrated Sales &amp; Dispatch Workflow</li>
+                        <li>Department-wise Approval System</li>
+                        <li>Direct Customer Email Communication</li>
+                        <li>GST Billing &amp; Business Management</li>
+                        <li>Role-Based User Access Control</li>
+                        <li>Windows Desktop &amp; Web Browser Access</li>
+                    </ul>
+                    <div class="billing-actions">
+                        <a href="https://apps.microsoft.com/detail/9n4zt01ps2wr?hl=en-US&amp;gl=IN" target="_blank" rel="noopener noreferrer"
+                            class="btn btn-primary">Get Free on MS Store</a>
+                        <a href="#business-workflow" class="btn btn-secondary">Explore Workflow <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+                    </div>
+                    <p class="release-note">
+                        <i class="bi bi-info-circle" aria-hidden="true"></i>
+                        <span>The e-Invoice generation feature is currently under development and will be available in a future release.</span>
+                    </p>
+                </div>
 
-      <section id="features" class="section alt">
-        <div class="container">
-          <div class="section-header"><h2>Built for Small Business &amp; GST Compliance</h2><p class="section-desc">Explore the complete set of invoicing, taxation, reporting, and operational capabilities officially available in eINV.</p></div>
-          <p class="product-context">eINV is currently well-suited for small businesses with an annual turnover of less than ₹5 Crore, offering a rich set of invoicing, GST management, reporting, customer management, and business features. Designed to give small businesses powerful invoicing and GST management capabilities without unnecessary complexity.</p>
-          <div id="featureGrid" class="features-grid"></div>
-        </div>
-      </section>
+                <!-- Flat Logo Container -->
+                <figure class="product-preview">
+                    <img src="Banner-new/Banner-01.png" alt="eINV Business Dashboard showing monthly sales and billing totals" width="1919" height="1009" fetchpriority="high">
+                    <figcaption><span>Official Microsoft Store Release</span><img src="app logo - Copy.png" alt="eINV App Icon"></figcaption>
+                </figure>
+            </div>
+        </section>
 
-      <section id="gallery" class="section">
-        <div class="container">
-          <div class="section-header"><h2>Explore the eINV workspace</h2></div>
-          <div class="gallery-grid">
-            <div class="gallery-item-card"><img src="Banner-new/Banner-01.png" alt="eINV Business Dashboard"><span class="gallery-item-info">Business Dashboard</span></div>
-            <div class="gallery-item-card"><img src="Banner-new/Banner-02.png" alt="eINV Create Invoices with Ease"><span class="gallery-item-info">Create Invoices with Ease</span></div>
-            <div class="gallery-item-card"><img src="Banner-new/Banner-03.png" alt="eINV Customer Management"><span class="gallery-item-info">Customer Management</span></div>
-            <div class="gallery-item-card"><img src="Banner-new/Banner-04.png" alt="eINV Items Master"><span class="gallery-item-info">Items Master</span></div>
-            <div class="gallery-item-card"><img src="Banner-new/Banner-05.png" alt="eINV Voucher History"><span class="gallery-item-info">Voucher History</span></div>
-            <div class="gallery-item-card"><img src="Banner-new/Banner-06.png" alt="eINV GST Returns"><span class="gallery-item-info">GST Returns</span></div>
-            <div class="gallery-item-card"><img src="Banner-new/Banner-07.png" alt="eINV Sales Reports and Analytics"><span class="gallery-item-info">Sales Reports &amp; Analytics</span></div>
-            <div class="gallery-item-card"><img src="Banner-new/Banner-08.png" alt="eINV Communication Center"><span class="gallery-item-info">Communication Center</span></div>
-            <div class="gallery-item-card"><img src="Banner-new/Banner-09.png" alt="eINV Web Server Control Center"><span class="gallery-item-info">Web Server Control Center</span></div>
-            <div class="gallery-item-card"><img src="Banner-new/Banner-10.png" alt="eINV Subscription Management"><span class="gallery-item-info">Subscription Management</span></div>
-            <div class="gallery-item-card"><img src="Banner-new/Banner-11.png" alt="eINV Subscription Management"><span class="gallery-item-info">Subscription Management</span></div>
-          </div>
-        </div>
-      </section>
+        <!-- Features Showcase -->
+        <section id="features" class="apple-features-section">
+            <div class="container">
+                <div class="section-header scroll-reveal">
+                    <h2 class="section-title">Built for Business Efficiency &amp; GST Management</h2>
+                </div>
 
-      <section id="server" class="section server">
-        <div class="container stats-container">
-          <div class="stats-text"><h2>Multitasking with Privacy</h2><p>eINV runs entirely on your local infrastructure with no mandatory external cloud storage. Your data remains on your physical hardware, protecting your customer transactions.</p><div class="stats-counters"><div><span class="stat-number">100</span><span class="stat-suffix">%</span><span class="stat-label">Offline Security</span></div><div><span class="stat-number">15</span><span class="stat-suffix">+</span><span class="stat-label">Core Modules</span></div><div><span class="stat-number">10</span><span class="stat-suffix">x</span><span class="stat-label">Faster Operations</span></div></div></div>
-          <div class="interactive-glass-panel"><div class="panel-header">eINV Web Server Status</div><div class="status-row"><span>Default Admin Login</span><strong>admin / admin</strong></div><div class="status-row"><span>Local Port</span><strong>http://localhost:8080</strong></div><div class="status-row"><span>Database Buffer</span><strong>Encrypted</strong></div><p class="connection-note">This website control previews a connection check; it does not test your local server.</p><div class="interactive-control"><button class="btn btn-secondary btn-sm" id="pingBtn" type="button">Test Web Connection</button><span id="pingResult" role="status">Idle</span></div></div>
-        </div>
-      </section>
+                <div class="product-context">
+                    <p>eINV-Billing is an integrated business management solution designed to simplify GST billing, quotation and sales order management, production confirmation, quality approval, delivery challans, gate passes, dispatch operations and business analytics.</p>
+                    <p>Streamline your business operations, improve productivity and manage your complete workflow — from quotation to dispatch — through one powerful, user-friendly platform.</p>
+                </div>
+                <div class="features-grid">
+                    <!-- Feature 1 -->
+                    <details class="feature-card scroll-reveal"><summary><div class="feature-icon"><i class="bi bi-building-check"></i></div><h3>Auto-fetch Company Details from GSTIN</h3></summary><p>Retrieve company information directly using the GST number.</p></details>
+
+                    <!-- Feature 2 -->
+                    <details class="feature-card scroll-reveal delay-1"><summary><div class="feature-icon"><i class="bi bi-envelope-check"></i></div><h3>Integrated Email Communication</h3></summary><p>Send invoices and dispatch letters directly via email. The workflow build also lets authorized users send approved quotations and order acknowledgements.</p></details>
+
+                    <!-- Feature 3 -->
+                    <details class="feature-card scroll-reveal delay-2"><summary><div class="feature-icon"><i class="bi bi-chat-square-text"></i></div><h3>Invoice Communication, Notes &amp; Tags</h3></summary><p>Add communications, notes, and tags to specific invoices for easy tracking and follow-up. Communicate invoice-related information with other authorized users.</p></details>
+
+                    <!-- Feature 4 -->
+                    <details class="feature-card scroll-reveal"><summary><div class="feature-icon"><i class="bi bi-water"></i></div><h3>Customized Watermark</h3></summary><p>Add personalized watermark text to invoices.</p></details>
+
+                    <!-- Feature 5 -->
+                    <details class="feature-card scroll-reveal delay-1"><summary><div class="feature-icon"><i class="bi bi-percent"></i></div><h3>Discount Column Control</h3></summary><p>Enable or disable the discount column on invoices as required.</p></details>
+
+                    <!-- Feature 6 -->
+                    <details class="feature-card scroll-reveal delay-2"><summary><div class="feature-icon"><i class="bi bi-qr-code"></i></div><h3>Payment QR Code Control</h3></summary><p>Enable or disable the payment QR code on invoices.</p></details>
+
+                    <!-- Feature 7 -->
+                    <details class="feature-card scroll-reveal"><summary><div class="feature-icon"><i class="bi bi-card-text"></i></div><h3>Additional Item Description</h3></summary><p>Enable or disable additional descriptions for stock items.</p></details>
+
+                    <!-- Feature 8 -->
+                    <details class="feature-card scroll-reveal delay-1"><summary><div class="feature-icon"><i class="bi bi-pen"></i></div><h3>Signature Image</h3></summary><p>Add a digital signature image to invoices with the option to enable or disable it.</p></details>
+
+                    <!-- Feature 9 -->
+                    <details class="feature-card scroll-reveal delay-2"><summary><div class="feature-icon"><i class="bi bi-image"></i></div><h3>Company Logo</h3></summary><p>Add a company logo with configurable path settings.</p></details>
+
+                    <!-- Feature 10 -->
+                    <details class="feature-card scroll-reveal"><summary><div class="feature-icon"><i class="bi bi-file-earmark-text"></i></div><h3>Customized Terms &amp; Conditions</h3></summary><p>Configure and maintain customized terms and conditions for invoices.</p></details>
+
+                    <!-- Feature 11 -->
+                    <details class="feature-card scroll-reveal delay-1"><summary><div class="feature-icon"><i class="bi bi-person-badge"></i></div><h3>Customer Details from GSTIN</h3></summary><p>Automatically fetch customer details using their GST number.</p></details>
+
+                    <!-- Feature 12 -->
+                    <details class="feature-card scroll-reveal delay-2"><summary><div class="feature-icon"><i class="bi bi-shield-check"></i></div><h3>HSN/HS Code Validation</h3></summary><p>Validate HSN/HS codes to improve billing accuracy.</p></details>
+
+                    <!-- Feature 13 -->
+                    <details class="feature-card scroll-reveal"><summary><div class="feature-icon"><i class="bi bi-receipt"></i></div><h3>Cess Tax</h3></summary><p>Enable or disable Cess Tax and define the applicable tax rate.</p></details>
+
+                    <!-- Feature 14 -->
+                    <details class="feature-card scroll-reveal delay-1"><summary><div class="feature-icon"><i class="bi bi-calculator"></i></div><h3>TCS Calculation</h3></summary><p>Apply applicable TCS with configurable decimal rounding.</p></details>
+
+                    <!-- Feature 15 -->
+                    <details class="feature-card scroll-reveal delay-2"><summary><div class="feature-icon"><i class="bi bi-qr-code-scan"></i></div><h3>Payment QR Code</h3></summary><p>Generate payment QR codes using UPI ID or mobile number.</p></details>
+
+                    <!-- Feature 16 -->
+                    <details class="feature-card scroll-reveal"><summary><div class="feature-icon"><i class="bi bi-123"></i></div><h3>Flexible Voucher Numbering</h3></summary><p>Configure voucher numbering with Prefix, Suffix, Padding, and separate numbering configurations for different voucher types.</p></details>
+
+                    <!-- Feature 17 -->
+                    <details class="feature-card scroll-reveal delay-1"><summary><div class="feature-icon"><i class="bi bi-people"></i></div><h3>Multi-User Support</h3></summary><p>Allow multiple users to access eINV-Pro through a web server.</p></details>
+
+                    <!-- Feature 18 -->
+                    <details class="feature-card scroll-reveal delay-2"><summary><div class="feature-icon"><i class="bi bi-shield-lock"></i></div><h3>Department-wise User Access Control</h3></summary><p>Control access to sensitive operations through administrator-defined, module-wise permissions for each user’s responsibilities.</p></details>
+
+                    <!-- Feature 19 -->
+                    <details class="feature-card scroll-reveal"><summary><div class="feature-icon"><i class="bi bi-slash-circle"></i></div><h3>Secure Voucher Deletion / Cancellation</h3></summary><p>Voucher deletion and cancellation are restricted through security and access controls.</p></details>
+
+                    <!-- Feature 20 -->
+                    <details class="feature-card scroll-reveal delay-1"><summary><div class="feature-icon"><i class="bi bi-clock-history"></i></div><h3>Audit Trail</h3></summary><p>Enable or disable the Audit Trail feature as required.</p></details>
+
+                    <!-- Feature 21 -->
+                    <details class="feature-card scroll-reveal delay-2"><summary><div class="feature-icon"><i class="bi bi-search"></i></div><h3>Advanced Invoice Search</h3></summary><p>Search invoices using any available text or information.</p></details>
+
+                    <!-- Feature 22 -->
+                    <details class="feature-card scroll-reveal"><summary><div class="feature-icon"><i class="bi bi-file-earmark-excel"></i></div><h3>Excel Export</h3></summary><p>Export search results and relevant data to Excel for further analysis.</p></details>
+
+                    <!-- Feature 23 -->
+                    <details class="feature-card scroll-reveal delay-1"><summary><div class="feature-icon"><i class="bi bi-filetype-xml"></i></div><h3>Tally Prime XML Integration</h3></summary><p>Import and export XML files for customers, items, and invoices with Tally Prime.</p></details>
+
+                    <!-- Feature 24 -->
+                    <details class="feature-card scroll-reveal delay-2"><summary><div class="feature-icon"><i class="bi bi-file-earmark-spreadsheet"></i></div><h3>GSTR-1 &amp; GSTR-3B Solution</h3></summary><p>Complete support for the sales portion of GSTR-1 and GSTR-3B.</p></details>
+
+                    <!-- Feature 25 -->
+                    <details class="feature-card scroll-reveal"><summary><div class="feature-icon"><i class="bi bi-cloud-arrow-up"></i></div><h3>GST Portal Upload</h3></summary><p>Prepare and upload applicable GST return data to the GST Portal.</p></details>
+
+                    <!-- Feature 26 -->
+                    <details class="feature-card scroll-reveal delay-1"><summary><div class="feature-icon"><i class="bi bi-bar-chart-line"></i></div><h3>Comprehensive Business &amp; Sales Reports</h3></summary><p>eINV-Pro provides a comprehensive range of business and sales reports, including Party Ledger, Monthly Summary, Monthly Sales Type Summary, Sales Register, Domestic Sales (State-wise), and Export.</p></details>
+
+                    <details class="feature-card scroll-reveal"><summary><span class="feature-icon"><i class="bi bi-file-earmark-text" aria-hidden="true"></i></span><h3>Quotation Management</h3></summary><p>Create, price, export and track customer quotations.</p></details>
+
+                    <details class="feature-card scroll-reveal"><summary><span class="feature-icon"><i class="bi bi-file-earmark-check" aria-hidden="true"></i></span><h3>Quotation Approval</h3></summary><p>Require authorized review before sending a quotation or converting it into a sales order.</p></details>
+
+                    <details class="feature-card scroll-reveal"><summary><span class="feature-icon"><i class="bi bi-clipboard-check" aria-hidden="true"></i></span><h3>Sales Order Management</h3></summary><p>Turn approved quotations into sales orders and track customer purchase orders and fulfilment.</p></details>
+
+                    <details class="feature-card scroll-reveal"><summary><span class="feature-icon"><i class="bi bi-envelope-check" aria-hidden="true"></i></span><h3>Customer Order Acknowledgement</h3></summary><p>Review and send a confirmation email to the customer from the sales order.</p></details>
+
+                    <details class="feature-card scroll-reveal"><summary><span class="feature-icon"><i class="bi bi-boxes" aria-hidden="true"></i></span><h3>Production Confirmation</h3></summary><p>Confirm readiness and record full or partial production quantities by item.</p></details>
+
+                    <details class="feature-card scroll-reveal"><summary><span class="feature-icon"><i class="bi bi-patch-check" aria-hidden="true"></i></span><h3>Quality Inspection &amp; Approval</h3></summary><p>Record inspection results, attach quality documents and track reinspection.</p></details>
+
+                    <details class="feature-card scroll-reveal"><summary><span class="feature-icon"><i class="bi bi-list-check" aria-hidden="true"></i></span><h3>Pending Billing Management</h3></summary><p>See which quantities are eligible to invoice and what remains unbilled.</p></details>
+
+                    <details class="feature-card scroll-reveal"><summary><span class="feature-icon"><i class="bi bi-file-earmark-ruled" aria-hidden="true"></i></span><h3>Proforma Invoice</h3></summary><p>Prepare proforma invoices without issuing a GST invoice.</p></details>
+
+                    <details class="feature-card scroll-reveal"><summary><span class="feature-icon"><i class="bi bi-truck" aria-hidden="true"></i></span><h3>Delivery Challan</h3></summary><p>Generate delivery challans for goods movement.</p></details>
+
+                    <details class="feature-card scroll-reveal"><summary><span class="feature-icon"><i class="bi bi-box-arrow-right" aria-hidden="true"></i></span><h3>Gate Pass Management</h3></summary><p>Create, print and track invoice-linked gate passes for dispatch.</p></details>
+
+                    <details class="feature-card scroll-reveal"><summary><span class="feature-icon"><i class="bi bi-sliders" aria-hidden="true"></i></span><h3>Configurable Business Workflow</h3></summary><p>Enable production and quality controls in Company Settings when your business needs them.</p></details>
+                </div>
+            </div>
+        </section>
+
+        <!-- Workflow Sections -->
+        <section id="business-workflow" class="workflow-section" aria-labelledby="workflow-title">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title" id="workflow-title">Complete Sales &amp; Dispatch Workflow</h2>
+                    <div class="workflow-intro">
+                        <p class="section-desc">From the first customer enquiry to final dispatch, manage every stage of your sales operations with structured approvals, connected documents and seamless communication.</p>
+                        <p class="release-note">Version 1.18 workflow preview. Microsoft Store availability has not been confirmed.</p>
+                    </div>
+                </div>
+                <ol class="workflow-stages" role="list">
+                    <li class="workflow-stage stage-1">
+                        <span class="stage-connector"><i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+                        <div class="stage-heading">
+                            <span class="workflow-icon"><i class="bi bi-file-earmark-text" aria-hidden="true"></i></span>
+                            <div>
+                                <span class="stage-number">Stage 01</span>
+                                <h3>Quotation Management</h3>
+                            </div>
+                        </div>
+                        <ul>
+                            <li>Create professional customer quotations.</li>
+                            <li>Manage item-wise quantities, rates, discounts, taxes and commercial terms.</li>
+                            <li>Save, modify, print and export quotations.</li>
+                            <li>Submit quotations for internal approval.</li>
+                            <li>Track quotation status.</li>
+                        </ul>
+                    </li>
+                    <li class="workflow-stage stage-2">
+                        <span class="stage-connector"><i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+                        <div class="stage-heading">
+                            <span class="workflow-icon"><i class="bi bi-clipboard-check" aria-hidden="true"></i></span>
+                            <div>
+                                <span class="stage-number">Stage 02</span>
+                                <h3>Quotation Approval</h3>
+                            </div>
+                        </div>
+                        <ul>
+                            <li>Review quotations before issuing them to customers.</li>
+                            <li>Approve quotations through authorized users.</li>
+                            <li>Prevent unapproved quotations from proceeding further.</li>
+                            <li>Print or export unapproved quotations only as “QUOTATION - Draft Copy”.</li>
+                            <li>Email approved quotations or convert them into sales orders.</li>
+                        </ul>
+                    </li>
+                    <li class="workflow-stage stage-3">
+                        <span class="stage-connector"><i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+                        <div class="stage-heading">
+                            <span class="workflow-icon"><i class="bi bi-cart-check" aria-hidden="true"></i></span>
+                            <div>
+                                <span class="stage-number">Stage 03</span>
+                                <h3>Sales Order Management</h3>
+                            </div>
+                        </div>
+                        <ul>
+                            <li>Convert approved quotations into sales orders.</li>
+                            <li>Record customer-approved purchase order details, including the PO number, PO date and expected delivery date.</li>
+                            <li>Review and send an order acknowledgement email when issuing a sales order.</li>
+                            <li>Track pending and completed sales orders.</li>
+                            <li>Maintain links between quotations, orders and subsequent documents.</li>
+                        </ul>
+                    </li>
+                    <li class="workflow-stage stage-4">
+                        <span class="stage-connector"><i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+                        <div class="stage-heading">
+                            <span class="workflow-icon"><i class="bi bi-boxes" aria-hidden="true"></i></span>
+                            <div>
+                                <span class="stage-number">Stage 04</span>
+                                <h3>Production Confirmation</h3>
+                            </div>
+                        </div>
+                        <ul>
+                            <li>Confirm material availability and production readiness.</li>
+                            <li>Record full or partial confirmed quantities by item.</li>
+                            <li>Track pending production quantities.</li>
+                            <li>Forward confirmed quantities for quality inspection.</li>
+                        </ul>
+                    </li>
+                    <li class="workflow-stage stage-5">
+                        <span class="stage-connector"><i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+                        <div class="stage-heading">
+                            <span class="workflow-icon"><i class="bi bi-patch-check" aria-hidden="true"></i></span>
+                            <div>
+                                <span class="stage-number">Stage 05</span>
+                                <h3>Quality Approval</h3>
+                            </div>
+                        </div>
+                        <ul>
+                            <li>Manage item-wise quality inspection and approval.</li>
+                            <li>Record approved, rejected and pending quantities.</li>
+                            <li>Attach inspection reports and quality certificates.</li>
+                            <li>Manage reinspection of corrected quantities.</li>
+                            <li>Invoice only eligible approved quantities when the approval workflow is enabled.</li>
+                        </ul>
+                    </li>
+                    <li class="workflow-stage stage-6">
+                        <span class="stage-connector"><i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+                        <div class="stage-heading">
+                            <span class="workflow-icon"><i class="bi bi-receipt" aria-hidden="true"></i></span>
+                            <div>
+                                <span class="stage-number">Stage 06</span>
+                                <h3>Invoicing</h3>
+                            </div>
+                        </div>
+                        <ul>
+                            <li>Generate GST invoices against eligible sales order quantities.</li>
+                            <li>Automatically fetch customer, item, pricing and order details.</li>
+                            <li>Manage partial invoicing and track quantities pending billing.</li>
+                            <li>Generate proforma invoices and delivery challans.</li>
+                            <li>Print, export and email invoices directly to customers.</li>
+                            <li>Maintain complete invoice history.</li>
+                        </ul>
+                    </li>
+                    <li class="workflow-stage stage-7">
+                        <div class="stage-heading">
+                            <span class="workflow-icon"><i class="bi bi-truck" aria-hidden="true"></i></span>
+                            <div>
+                                <span class="stage-number">Stage 07</span>
+                                <h3>Gate Pass &amp; Dispatch</h3>
+                            </div>
+                        </div>
+                        <ul>
+                            <li>Generate gate passes directly against issued invoices.</li>
+                            <li>Automatically assign unique gate pass serial numbers.</li>
+                            <li>Fetch invoice and customer details into the gate pass.</li>
+                            <li>Save, modify, print and reprint gate passes according to user permissions.</li>
+                            <li>Maintain invoice-linked gate pass records.</li>
+                            <li>See gate pass issuance status in invoice history.</li>
+                            <li>Keep dispatch documentation organized.</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="workflow-section workflow-section-alt" aria-labelledby="communication-title">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title" id="communication-title">Seamless Customer Communication</h2>
+                    <p class="section-desc">Keep your customers informed at every important stage of the sales process without switching between applications.</p>
+                </div>
+                <div class="workflow-card-grid communication-grid">
+                    <article class="workflow-card">
+                        <span class="workflow-icon"><i class="bi bi-file-earmark-text" aria-hidden="true"></i></span>
+                        <h3>Quotation Email</h3>
+                        <p>Send approved quotations directly to customers from the application.</p>
+                    </article>
+                    <article class="workflow-card">
+                        <span class="workflow-icon"><i class="bi bi-envelope-check" aria-hidden="true"></i></span>
+                        <h3>Order Acknowledgement</h3>
+                        <p>Acknowledge receipt and acceptance of customer purchase orders by sending professional order confirmation emails when issuing sales orders.</p>
+                    </article>
+                    <article class="workflow-card">
+                        <span class="workflow-icon"><i class="bi bi-receipt" aria-hidden="true"></i></span>
+                        <h3>Invoice Email</h3>
+                        <p>Send invoices directly to customers and maintain email status against issued invoices.</p>
+                    </article>
+                    <article class="workflow-card">
+                        <span class="workflow-icon"><i class="bi bi-truck" aria-hidden="true"></i></span>
+                        <h3>Dispatch Intimation Email</h3>
+                        <p>Keep customers informed about their order dispatch by sending dispatch intimation emails directly from eINV-Billing. Share relevant invoice, dispatch and shipment details with customers for better communication and coordination.</p>
+                    </article>
+                </div>
+                <ul class="workflow-checklist" role="list">
+                            <li>Direct email from the application</li>
+                            <li>Professional business communication</li>
+                            <li>Reduced manual document handling</li>
+                            <li>Email status tracking</li>
+                            <li>Connected customer and transaction records</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="workflow-section" aria-labelledby="approval-workflow-title">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title" id="approval-workflow-title">Flexible Workflow. Complete Control.</h2>
+                    <p class="section-desc">Configure your business workflow according to your operational requirements. Enable departmental approvals for structured production and quality control, or simplify the sales process when these approvals are not required.</p>
+                </div>
+                <div class="workflow-card-grid workflow-options">
+                    <article class="workflow-card">
+                        <h3>Standard Business Workflow</h3>
+                        <ol class="workflow-path" role="list">
+                            <li>Quotation <i class="bi bi-arrow-right path-arrow" aria-hidden="true"></i></li>
+                            <li>Approval <i class="bi bi-arrow-right path-arrow" aria-hidden="true"></i></li>
+                            <li>Sales Order <i class="bi bi-arrow-right path-arrow" aria-hidden="true"></i></li>
+                            <li>Invoicing <i class="bi bi-arrow-right path-arrow" aria-hidden="true"></i></li>
+                            <li>Gate Pass</li>
+                        </ol>
+                    </article>
+                    <article class="workflow-card">
+                        <h3>Advanced Business Workflow</h3>
+                        <ol class="workflow-path" role="list">
+                            <li>Quotation <i class="bi bi-arrow-right path-arrow" aria-hidden="true"></i></li>
+                            <li>Approval <i class="bi bi-arrow-right path-arrow" aria-hidden="true"></i></li>
+                            <li>Sales Order <i class="bi bi-arrow-right path-arrow" aria-hidden="true"></i></li>
+                            <li>Production Confirmation <i class="bi bi-arrow-right path-arrow" aria-hidden="true"></i></li>
+                            <li>Quality Approval <i class="bi bi-arrow-right path-arrow" aria-hidden="true"></i></li>
+                            <li>Invoicing <i class="bi bi-arrow-right path-arrow" aria-hidden="true"></i></li>
+                            <li>Gate Pass</li>
+                        </ol>
+                    </article>
+                </div>
+                <p class="workflow-settings-note"><i class="bi bi-gear" aria-hidden="true"></i> <span>Enable or disable Production Confirmation and Quality Approval in <strong>Company Settings</strong>.</span></p>
+            </div>
+        </section>
+
+        <section class="workflow-section workflow-section-alt" aria-labelledby="department-roles-title">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title" id="department-roles-title">The Right Access for the Right People</h2>
+                    <p class="section-desc">Assign module-wise permissions and departmental responsibilities to authorized users, ensuring controlled business operations and accountability.</p>
+                </div>
+                <ul class="workflow-card-grid department-roles" role="list">
+                    <li class="workflow-card role-card">
+                        <span class="workflow-icon"><i class="bi bi-gear" aria-hidden="true"></i></span>
+                        <div>
+                            <h3>Administration</h3>
+                            <p>Overall business and user access management.</p>
+                        </div>
+                    </li>
+                    <li class="workflow-card role-card">
+                        <span class="workflow-icon"><i class="bi bi-cart-check" aria-hidden="true"></i></span>
+                        <div>
+                            <h3>Sales Department</h3>
+                            <p>Quotation and sales order management.</p>
+                        </div>
+                    </li>
+                    <li class="workflow-card role-card">
+                        <span class="workflow-icon"><i class="bi bi-clipboard-check" aria-hidden="true"></i></span>
+                        <div>
+                            <h3>Approving Authority</h3>
+                            <p>Quotation review and approval.</p>
+                        </div>
+                    </li>
+                    <li class="workflow-card role-card">
+                        <span class="workflow-icon"><i class="bi bi-boxes" aria-hidden="true"></i></span>
+                        <div>
+                            <h3>Production Department</h3>
+                            <p>Production and material readiness confirmation.</p>
+                        </div>
+                    </li>
+                    <li class="workflow-card role-card">
+                        <span class="workflow-icon"><i class="bi bi-patch-check" aria-hidden="true"></i></span>
+                        <div>
+                            <h3>Quality Department</h3>
+                            <p>Inspection and quality approval.</p>
+                        </div>
+                    </li>
+                    <li class="workflow-card role-card">
+                        <span class="workflow-icon"><i class="bi bi-receipt" aria-hidden="true"></i></span>
+                        <div>
+                            <h3>Accounts Department</h3>
+                            <p>Invoicing and billing.</p>
+                        </div>
+                    </li>
+                    <li class="workflow-card role-card">
+                        <span class="workflow-icon"><i class="bi bi-truck" aria-hidden="true"></i></span>
+                        <div>
+                            <h3>Dispatch Department</h3>
+                            <p>Gate pass and dispatch documentation.</p>
+                        </div>
+                    </li>
+                </ul>
+                <div class="permission-summary">
+                    <h3>Module permissions, where applicable</h3>
+                    <ul class="permission-list" role="list">
+                            <li>View</li>
+                            <li>Add</li>
+                            <li>Modify</li>
+                            <li>Delete</li>
+                            <li>Approval</li>
+                            <li>Print/Export</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="workflow-section business-benefits" aria-labelledby="business-benefits-title">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title" id="business-benefits-title">Built to Simplify Your Business Operations</h2>
+                </div>
+                <ul class="workflow-checklist" role="list">
+                            <li>Centralized sales and billing management.</li>
+                            <li>Structured departmental approvals.</li>
+                            <li>Reduced repetitive data entry.</li>
+                            <li>Improved coordination between sales, production, quality, accounts and dispatch.</li>
+                            <li>Better tracking of pending orders and billing.</li>
+                            <li>Professional customer communication.</li>
+                            <li>Connected business documents.</li>
+                            <li>Improved operational accountability.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="apple-gallery-section">
+            <div class="container">
+                <div class="section-header scroll-reveal">
+                    <h2 class="section-title">Explore the eINV workspace</h2>
+                </div>
+
+                <div class="gallery-grid">
+                    <a class="gallery-item-card" href="Banner-new/Banner-01.png" data-screenshot>
+                        <img src="Banner-new/Banner-01.png" alt="" width="1919" height="1009" loading="lazy" decoding="async">
+                        <span class="gallery-item-info">
+                            <span class="gallery-caption"><span class="img-badge">Business Dashboard</span></span>
+                            <i class="bi bi-arrows-angle-expand" aria-hidden="true"></i>
+                        </span>
+                    </a>
+                    <a class="gallery-item-card" href="Banner-new/Banner-02.png" data-screenshot>
+                        <img src="Banner-new/Banner-02.png" alt="" width="1919" height="1006" loading="lazy" decoding="async">
+                        <span class="gallery-item-info">
+                            <span class="gallery-caption"><span class="img-badge">Create Invoices with Ease</span></span>
+                            <i class="bi bi-arrows-angle-expand" aria-hidden="true"></i>
+                        </span>
+                    </a>
+                    <a class="gallery-item-card" href="Banner-new/Banner-03.png" data-screenshot>
+                        <img src="Banner-new/Banner-03.png" alt="" width="1715" height="897" loading="lazy" decoding="async">
+                        <span class="gallery-item-info">
+                            <span class="gallery-caption"><span class="img-badge">Customer Management</span></span>
+                            <i class="bi bi-arrows-angle-expand" aria-hidden="true"></i>
+                        </span>
+                    </a>
+                    <a class="gallery-item-card" href="Banner-new/Banner-04.png" data-screenshot>
+                        <img src="Banner-new/Banner-04.png" alt="" width="1916" height="1004" loading="lazy" decoding="async">
+                        <span class="gallery-item-info">
+                            <span class="gallery-caption"><span class="img-badge">Items Master</span></span>
+                            <i class="bi bi-arrows-angle-expand" aria-hidden="true"></i>
+                        </span>
+                    </a>
+                    <a class="gallery-item-card" href="Banner-new/Banner-05.png" data-screenshot>
+                        <img src="Banner-new/Banner-05.png" alt="" width="1710" height="902" loading="lazy" decoding="async">
+                        <span class="gallery-item-info">
+                            <span class="gallery-caption"><span class="img-badge">Voucher History</span></span>
+                            <i class="bi bi-arrows-angle-expand" aria-hidden="true"></i>
+                        </span>
+                    </a>
+                    <a class="gallery-item-card" href="Banner-new/Banner-06.png" data-screenshot>
+                        <img src="Banner-new/Banner-06.png" alt="" width="1917" height="1006" loading="lazy" decoding="async">
+                        <span class="gallery-item-info">
+                            <span class="gallery-caption"><span class="img-badge">GST Returns</span></span>
+                            <i class="bi bi-arrows-angle-expand" aria-hidden="true"></i>
+                        </span>
+                    </a>
+                    <a class="gallery-item-card" href="Banner-new/Banner-07.png" data-screenshot>
+                        <img src="Banner-new/Banner-07.png" alt="" width="1919" height="1014" loading="lazy" decoding="async">
+                        <span class="gallery-item-info">
+                            <span class="gallery-caption"><span class="img-badge">Sales Reports &amp; Analytics</span></span>
+                            <i class="bi bi-arrows-angle-expand" aria-hidden="true"></i>
+                        </span>
+                    </a>
+                    <a class="gallery-item-card" href="Banner-new/Banner-08.png" data-screenshot>
+                        <img src="Banner-new/Banner-08.png" alt="" width="1919" height="1010" loading="lazy" decoding="async">
+                        <span class="gallery-item-info">
+                            <span class="gallery-caption"><span class="img-badge">Communication Center</span></span>
+                            <i class="bi bi-arrows-angle-expand" aria-hidden="true"></i>
+                        </span>
+                    </a>
+                    <a class="gallery-item-card" href="Banner-new/Banner-09.png" data-screenshot>
+                        <img src="Banner-new/Banner-09.png" alt="" width="1919" height="1010" loading="lazy" decoding="async">
+                        <span class="gallery-item-info">
+                            <span class="gallery-caption"><span class="img-badge">Web Server Control Center</span></span>
+                            <i class="bi bi-arrows-angle-expand" aria-hidden="true"></i>
+                        </span>
+                    </a>
+                    <a class="gallery-item-card" href="Banner-new/Banner-10.png" data-screenshot>
+                        <img src="Banner-new/Banner-10.png" alt="" width="1919" height="1012" loading="lazy" decoding="async">
+                        <span class="gallery-item-info">
+                            <span class="gallery-caption"><span class="img-badge">Subscription Management</span></span>
+                            <i class="bi bi-arrows-angle-expand" aria-hidden="true"></i>
+                        </span>
+                    </a>
+                </div>
+
+                <div class="workflow-gallery">
+                    <h3>Sales &amp; dispatch screenshots</h3>
+                    <p class="section-desc">Screens from the Windows desktop and web apps. Confidential details have been obscured.</p>
+                    <div class="gallery-grid workflow-gallery-grid">
+                        <a class="gallery-item-card" href="workflow-screenshots/quotation-entry.webp" data-screenshot>
+                            <img src="workflow-screenshots/quotation-entry.webp" alt="" width="1914" height="943" loading="lazy" decoding="async">
+                            <span class="gallery-item-info">
+                                <span class="img-badge">Quotation Creation</span>
+                                <i class="bi bi-arrows-angle-expand" aria-hidden="true"></i>
+                            </span>
+                        </a>
+                        <a class="gallery-item-card" href="workflow-screenshots/quotation-approval.webp" data-screenshot>
+                            <img src="workflow-screenshots/quotation-approval.webp" alt="" width="916" height="845" loading="lazy" decoding="async">
+                            <span class="gallery-item-info">
+                                <span class="img-badge">Quotation Approval</span>
+                                <i class="bi bi-arrows-angle-expand" aria-hidden="true"></i>
+                            </span>
+                        </a>
+                        <a class="gallery-item-card" href="workflow-screenshots/sales-order-creation.webp" data-screenshot>
+                            <img src="workflow-screenshots/sales-order-creation.webp" alt="" width="780" height="650" loading="lazy" decoding="async">
+                            <span class="gallery-item-info">
+                                <span class="img-badge">Sales Order Creation</span>
+                                <i class="bi bi-arrows-angle-expand" aria-hidden="true"></i>
+                            </span>
+                        </a>
+                        <a class="gallery-item-card" href="workflow-screenshots/production-confirmation.webp" data-screenshot>
+                            <img src="workflow-screenshots/production-confirmation.webp" alt="" width="1280" height="1389" loading="lazy" decoding="async">
+                            <span class="gallery-item-info">
+                                <span class="img-badge">Production Confirmation</span>
+                                <i class="bi bi-arrows-angle-expand" aria-hidden="true"></i>
+                            </span>
+                        </a>
+                        <a class="gallery-item-card" href="workflow-screenshots/quality-approval.webp" data-screenshot>
+                            <img src="workflow-screenshots/quality-approval.webp" alt="" width="1918" height="943" loading="lazy" decoding="async">
+                            <span class="gallery-item-info">
+                                <span class="img-badge">Quality Approval</span>
+                                <i class="bi bi-arrows-angle-expand" aria-hidden="true"></i>
+                            </span>
+                        </a>
+                        <a class="gallery-item-card" href="workflow-screenshots/pending-billing.webp" data-screenshot>
+                            <img src="workflow-screenshots/pending-billing.webp" alt="" width="1919" height="944" loading="lazy" decoding="async">
+                            <span class="gallery-item-info">
+                                <span class="img-badge">Pending Billing</span>
+                                <i class="bi bi-arrows-angle-expand" aria-hidden="true"></i>
+                            </span>
+                        </a>
+                        <a class="gallery-item-card" href="workflow-screenshots/invoice-details.webp" data-screenshot>
+                            <img src="workflow-screenshots/invoice-details.webp" alt="" width="980" height="710" loading="lazy" decoding="async">
+                            <span class="gallery-item-info">
+                                <span class="img-badge">Invoice Generation: Issued Invoice Details</span>
+                                <i class="bi bi-arrows-angle-expand" aria-hidden="true"></i>
+                            </span>
+                        </a>
+                        <a class="gallery-item-card" href="workflow-screenshots/gate-pass-entry.webp" data-screenshot>
+                            <img src="workflow-screenshots/gate-pass-entry.webp" alt="" width="1116" height="944" loading="lazy" decoding="async">
+                            <span class="gallery-item-info">
+                                <span class="img-badge">Gate Pass Issuance</span>
+                                <i class="bi bi-arrows-angle-expand" aria-hidden="true"></i>
+                            </span>
+                        </a>
+                    </div>
+
+                    <h4 class="workflow-gallery-related">Related screens</h4>
+                    <div class="gallery-grid workflow-gallery-grid">
+                        <a class="gallery-item-card" href="workflow-screenshots/quotation-register.webp" data-screenshot>
+                            <img src="workflow-screenshots/quotation-register.webp" alt="" width="1919" height="949" loading="lazy" decoding="async">
+                            <span class="gallery-item-info">
+                                <span class="img-badge">Quotation Register</span>
+                                <i class="bi bi-arrows-angle-expand" aria-hidden="true"></i>
+                            </span>
+                        </a>
+                        <a class="gallery-item-card" href="workflow-screenshots/quotation-email.webp" data-screenshot>
+                            <img src="workflow-screenshots/quotation-email.webp" alt="" width="523" height="793" loading="lazy" decoding="async">
+                            <span class="gallery-item-info">
+                                <span class="img-badge">Quotation Email</span>
+                                <i class="bi bi-arrows-angle-expand" aria-hidden="true"></i>
+                            </span>
+                        </a>
+                        <a class="gallery-item-card" href="workflow-screenshots/pending-offers.webp" data-screenshot>
+                            <img src="workflow-screenshots/pending-offers.webp" alt="" width="1918" height="951" loading="lazy" decoding="async">
+                            <span class="gallery-item-info">
+                                <span class="img-badge">Pending Offers</span>
+                                <i class="bi bi-arrows-angle-expand" aria-hidden="true"></i>
+                            </span>
+                        </a>
+                        <a class="gallery-item-card" href="workflow-screenshots/sales-order-register.webp" data-screenshot>
+                            <img src="workflow-screenshots/sales-order-register.webp" alt="" width="1919" height="947" loading="lazy" decoding="async">
+                            <span class="gallery-item-info">
+                                <span class="img-badge">Sales Order Register</span>
+                                <i class="bi bi-arrows-angle-expand" aria-hidden="true"></i>
+                            </span>
+                        </a>
+                        <a class="gallery-item-card" href="workflow-screenshots/order-acknowledgement.webp" data-screenshot>
+                            <img src="workflow-screenshots/order-acknowledgement.webp" alt="" width="900" height="740" loading="lazy" decoding="async">
+                            <span class="gallery-item-info">
+                                <span class="img-badge">Order Acknowledgement Email</span>
+                                <i class="bi bi-arrows-angle-expand" aria-hidden="true"></i>
+                            </span>
+                        </a>
+                        <a class="gallery-item-card" href="workflow-screenshots/gate-pass-register.webp" data-screenshot>
+                            <img src="workflow-screenshots/gate-pass-register.webp" alt="" width="1919" height="946" loading="lazy" decoding="async">
+                            <span class="gallery-item-info">
+                                <span class="img-badge">Gate Pass Register</span>
+                                <i class="bi bi-arrows-angle-expand" aria-hidden="true"></i>
+                            </span>
+                        </a>
+                        <a class="gallery-item-card" href="workflow-screenshots/gate-pass-print.webp" data-screenshot>
+                            <img src="workflow-screenshots/gate-pass-print.webp" alt="" width="833" height="1179" loading="lazy" decoding="async">
+                            <span class="gallery-item-info">
+                                <span class="img-badge">Gate Pass Print Format</span>
+                                <i class="bi bi-arrows-angle-expand" aria-hidden="true"></i>
+                            </span>
+                        </a>
+                        <a class="gallery-item-card" href="workflow-screenshots/module-permissions.webp" data-screenshot>
+                            <img src="workflow-screenshots/module-permissions.webp" alt="" width="1623" height="944" loading="lazy" decoding="async">
+                            <span class="gallery-item-info">
+                                <span class="img-badge">Module Permissions &amp; Role Templates</span>
+                                <i class="bi bi-arrows-angle-expand" aria-hidden="true"></i>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <dialog class="screenshot-dialog" id="screenshotDialog" aria-labelledby="screenshotTitle">
+            <div class="screenshot-dialog-content">
+                <div class="screenshot-dialog-header">
+                    <h2 id="screenshotTitle">Screenshot</h2>
+                    <form method="dialog">
+                        <button type="submit" class="btn btn-secondary btn-sm" autofocus>Close</button>
+                    </form>
+                </div>
+                <img id="screenshotImage" alt="">
+                <a id="screenshotFullSize" class="screenshot-full-size" target="_blank" rel="noopener noreferrer">
+                    Open full-size image <span class="visually-hidden">(opens in a new tab)</span>
+                    <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                </a>
+            </div>
+        </dialog>
+
+        <!-- Stats & Server Section -->
+        <section id="server" class="apple-server-section">
+            <div class="container stats-container">
+                <div class="stats-text scroll-reveal">
+                    <h2>Multitasking with Privacy</h2>
+                    <p>eINV runs entirely on your local infrastructure with no mandatory external cloud storage. Your
+                        data remains on your physical hardware, protecting your customer transactions.</p>
+
+                    <div class="stats-counters">
+                        <div class="stat-box">
+                            <span class="stat-number" data-target="100">100</span><span class="stat-suffix">%</span>
+                            <span class="stat-label">Offline Security</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-number" data-target="15">15</span><span class="stat-suffix">+</span>
+                            <span class="stat-label">Core Modules</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-number" data-target="10">10</span><span class="stat-suffix">x</span>
+                            <span class="stat-label">Faster Operations</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-interactive-box scroll-reveal delay-1">
+                    <div class="interactive-glass-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">eINV Web Server Status</span>
+
+                        </div>
+                        <div class="panel-body">
+                            <div class="status-row">
+                                <span>Administrator Login</span>
+                                <span class="badge badge-warning">Use your configured credentials</span>
+                            </div>
+                            <div class="status-row">
+                                <span>Local Port</span>
+                                <span class="badge badge-success">http://localhost:8080</span>
+                            </div>
+                            <div class="status-row">
+                                <span>Database Buffer</span>
+                                <span class="badge badge-success">Encrypted</span>
+                            </div>
+                            <hr class="panel-divider">
+                            <p class="connection-note">This website control previews a connection check; it does not test your local server.</p>
+                            <div class="interactive-control">
+                                <button class="btn btn-secondary btn-sm btn-control" id="pingBtn">Test Web
+                                    Connection</button>
+                                <span id="pingResult" class="ping-text" role="status">Idle</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </div>
 
+    <!-- SPA VIEW: Pricing View -->
     <div id="pricing-view" class="view-panel">
-      <section class="pricing-main"><div class="container">
-        <div class="pricing-header"><h1 class="pricing-title">Powerful billing. <span>A free start.</span></h1><p class="pricing-desc">All features included. Start with 3,000 free voucher entries.</p></div>
-        <div class="pricing-panel"><div class="pricing-celebration"><h2>Hurrah! No subscription required</h2><p>Up to <strong>3,000</strong> voucher entries</p></div><div class="pricing-options">
-          <section class="pricing-option"><h2>Start Free</h2><span class="pricing-option-label">All features included</span><div class="price-value">₹0</div><p>Full features up to 3,000 voucher entries.</p><ul class="pricing-feature-list"><li>Billing &amp; inventory</li><li>GST management</li><li>Full feature access</li></ul><a class="btn pricing-action" href="https://apps.microsoft.com/detail/9n4zt01ps2wr?hl=en-US&amp;gl=IN" target="_blank" rel="noopener noreferrer">Download Free</a></section>
-          <section class="pricing-option"><h2>Yearly Subscription</h2><span class="pricing-option-label">Continue after 3,000 vouchers</span><div class="price-value">₹1,499<span class="period"> / year</span></div><p>Subscribe when you need more than 3,000 voucher entries.</p><a class="btn pricing-action" href="https://apps.microsoft.com/detail/9n4zt01ps2wr?hl=en-US&amp;gl=IN" target="_blank" rel="noopener noreferrer">Get Yearly Subscription</a></section>
-        </div><p class="pricing-limit-note">All features are available free up to 3,000 voucher entries. A yearly subscription is required to continue beyond this limit.</p></div>
-        <section class="developer-apps"><h2>Other apps by the developer</h2><div class="developer-app-banner"><svg class="cheque-print-illustration" viewBox="0 0 300 200" aria-hidden="true"><rect x="20" y="25" width="210" height="120" rx="10" fill="#f6fbff" stroke="#8dc6ff" stroke-width="3"/><text x="38" y="55" fill="#23416c" font-size="16" font-family="Arial" font-weight="700">CHEQUE</text><path d="M38 75h150M38 92h120M38 109h90" stroke="#7199c3" stroke-width="4"/><rect x="158" y="88" width="125" height="78" rx="12" fill="#1c2a43"/><path d="M172 103h96M172 115h75" stroke="#b9cada" stroke-width="4"/><circle cx="266" cy="98" r="6" fill="#00e8f0"/><path d="M180 145h92v36h-92z" fill="#f6fbff"/></svg><div class="developer-app-copy"><h3>Easy Cheque Print</h3><p class="developer-app-tagline">Make cheque printing simple.</p><p class="developer-app-description">Prepare and print cheques with ease.</p></div><div class="developer-app-cta"><a class="developer-app-store-link" href="https://apps.microsoft.com/detail/9ncll20l8g97?hl=en-GB&amp;gl=IN" target="_blank" rel="noopener noreferrer">View on Microsoft Store <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a><p>Explore Easy Cheque Print</p></div></div></section>
-      </div></section>
-    </div>
-  </main>
+        <main id="pricing" class="pricing-main">
+            <div class="container pricing-container">
+                <div class="pricing-header scroll-reveal">
+                    <h1 class="pricing-title">Powerful billing. <span>A free start.</span></h1>
+                    <p class="pricing-desc">All features included. Start with 3,000 free voucher entries.</p>
+                </div>
 
-  <footer class="footer"><div class="container footer-container"><div class="footer-brand"><div class="logo"><span class="logo-wrapper"><img class="logo-image" src="app logo - Copy.png" alt=""></span><span>eINV <span class="accent-text">Billing</span></span></div><p>Leading billing, inventory control, and ledger exports on Windows.</p></div><div class="footer-links"><h4>Explore</h4><a class="footer-nav-link" href="#overview">Overview</a><a class="footer-nav-link" href="#features">Features</a><a class="footer-nav-link" href="#gallery">Gallery</a><a class="footer-nav-link" href="#pricing">Pricing</a></div><div><h4>Download</h4><div class="social-icons"><a href="https://apps.microsoft.com/detail/9mxj3ctgn0th?hl=en-GB&amp;gl=IN" target="_blank" rel="noopener noreferrer" aria-label="Microsoft Store"><i class="bi bi-windows"></i></a></div></div></div><div class="footer-bottom">© 2026 eINV Software Company. All rights reserved.</div></footer>
-  <script>
-    const features = [
-      ['building-check','Auto-fetch Company Details from GSTIN','Retrieve company information directly using the GST number.'],['envelope-check','Email Invoices & Dispatch Letters','Send invoices and dispatch letters directly via email.'],['chat-square-text','Invoice Communication, Notes & Tags','Add communications, notes, and tags to invoices for easy tracking and follow-up.'],['water','Customized Watermark','Add personalized watermark text to invoices.'],['percent','Discount Column Control','Enable or disable the discount column on invoices as required.'],['qr-code','Payment QR Code Control','Enable or disable the payment QR code on invoices.'],['card-text','Additional Item Description','Enable or disable additional descriptions for stock items.'],['pen','Signature Image','Add a digital signature image to invoices.'],['image','Company Logo','Add a company logo with configurable path settings.'],['file-earmark-text','Customized Terms & Conditions','Configure customized terms and conditions for invoices.'],['person-badge','Customer Details from GSTIN','Automatically fetch customer details using their GST number.'],['shield-check','HSN/HS Code Validation','Validate HSN/HS codes to improve billing accuracy.'],['receipt','Cess Tax','Enable or disable Cess Tax and define the applicable rate.'],['calculator','TCS Calculation','Apply applicable TCS with configurable decimal rounding.'],['qr-code-scan','Payment QR Code','Generate payment QR codes using UPI ID or mobile number.'],['123','Flexible Voucher Numbering','Configure Prefix, Suffix, Padding, and separate voucher numbering.'],['people','Multi-User Support','Allow multiple users to access eINV-Pro through a web server.'],['shield-lock','Security & Access Control','Control access to sensitive operations through administrator permissions.'],['slash-circle','Secure Voucher Deletion / Cancellation','Voucher deletion and cancellation are restricted through access controls.'],['clock-history','Audit Trail','Enable or disable the Audit Trail feature as required.'],['search','Advanced Invoice Search','Search invoices using any available text or information.'],['file-earmark-excel','Excel Export','Export search results and relevant data to Excel.'],['filetype-xml','Tally Prime XML Integration','Import and export XML files for customers, items, and invoices.'],['file-earmark-spreadsheet','GSTR-1 & GSTR-3B Solution','Complete support for the sales portion of GSTR-1 and GSTR-3B.'],['cloud-arrow-up','GST Portal Upload','Prepare and upload applicable GST return data to the GST Portal.'],['bar-chart-line','Comprehensive Business & Sales Reports','Business and sales reports including ledgers, summaries, registers, and exports.']
-    ];
-    document.getElementById('featureGrid').innerHTML = features.map(([icon,title,copy]) => `<details class="feature-card"><summary><span class="feature-icon"><i class="bi bi-${icon}" aria-hidden="true"></i></span><h3>${title}</h3></summary><p>${copy}</p></details>`).join('');
-    const html = document.documentElement;
-    document.getElementById('themeToggle').addEventListener('click', () => { const theme = html.dataset.theme === 'dark' ? 'light' : 'dark'; html.dataset.theme = theme; localStorage.setItem('theme', theme); });
-    html.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    document.getElementById('pingBtn').addEventListener('click', (event) => { const result = document.getElementById('pingResult'); event.currentTarget.disabled = true; result.textContent = 'Testing connection...'; setTimeout(() => { result.textContent = `Preview complete (${Math.floor(Math.random() * 32) + 8}ms simulated)`; event.currentTarget.disabled = false; }, 700); });
-    const panels = document.querySelectorAll('.view-panel');
-    function route() { const pricing = location.hash === '#pricing'; panels.forEach(panel => panel.classList.toggle('active', pricing ? panel.id === 'pricing-view' : panel.id === 'overview-view')); document.querySelectorAll('.nav-link, .footer-nav-link').forEach(link => link.classList.toggle('active', pricing ? link.getAttribute('href') === '#pricing' : link.getAttribute('href') === (location.hash || '#overview'))); if (pricing) scrollTo(0, 0); }
-    addEventListener('hashchange', route); route();
-  </script>
+                <div class="pricing-panel scroll-reveal">
+                    <div class="pricing-celebration">
+                        <h2>Hurrah! No subscription required</h2>
+                        <p>Up to <strong>3,000</strong> voucher entries</p>
+                    </div>
+                    <div class="pricing-options">
+                        <section class="pricing-option" aria-labelledby="start-free-title">
+                            <h2 id="start-free-title">Start Free</h2>
+                            <span class="pricing-option-label">All features included</span>
+                            <div class="price-value">&#8377;0</div>
+                            <p>Full features up to 3,000 voucher entries.</p>
+                            <ul class="pricing-feature-list">
+                                <li>Billing &amp; inventory</li>
+                                <li>GST management</li>
+                                <li>Full feature access</li>
+                            </ul>
+                            <a href="https://apps.microsoft.com/detail/9n4zt01ps2wr?hl=en-US&amp;gl=IN" target="_blank" rel="noopener noreferrer"
+                                class="btn pricing-action"><i class="bi bi-download" aria-hidden="true"></i> Download Free</a>
+                        </section>
+                        <section class="pricing-option" aria-labelledby="yearly-subscription-title">
+                            <h2 id="yearly-subscription-title">Yearly Subscription</h2>
+                            <span class="pricing-option-label">Continue after 3,000 vouchers</span>
+                            <div class="price-value">&#8377;1,499<span class="period"> / year</span></div>
+                            <p>Subscribe when you need more than 3,000 voucher entries.</p>
+                            <a href="https://apps.microsoft.com/detail/9n4zt01ps2wr?hl=en-US&amp;gl=IN" target="_blank" rel="noopener noreferrer"
+                                class="btn pricing-action pricing-action-secondary">Get Yearly Subscription</a>
+                        </section>
+                    </div>
+                    <p class="pricing-limit-note">All features are available free up to 3,000 voucher entries. A yearly subscription is required to continue beyond this limit.</p>
+                </div>
+                <section class="developer-apps scroll-reveal" aria-labelledby="developer-apps-title">
+                    <h2 id="developer-apps-title">Other apps by the developer</h2>
+                    <div class="developer-app-banner">
+                        <svg class="cheque-print-illustration" viewBox="0 0 300 200" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="cheque-paper" x2="0.8" y2="1">
+                                    <stop stop-color="#ffffff"/><stop offset="1" stop-color="#8dc6ff"/>
+                                </linearGradient>
+                                <linearGradient id="cheque-printer" x2="0" y2="1">
+                                    <stop stop-color="#60738f"/><stop offset="1" stop-color="#1c2a43"/>
+                                </linearGradient>
+                            </defs>
+                            <ellipse cx="153" cy="183" rx="142" ry="12" fill="#00caff" opacity="0.25"/>
+                            <g transform="rotate(-9 110 80)">
+                                <rect x="12" y="18" width="211" height="129" rx="12" fill="url(#cheque-paper)" stroke="#d8f1ff" stroke-width="2"/>
+                                <text x="28" y="46" fill="#23416c" font-size="15" font-family="Arial, sans-serif" font-weight="700">CHEQUE</text>
+                                <path d="M164 37h41M29 64h156M29 79h123M29 94h90M29 125h38" fill="none" stroke="#7199c3" stroke-width="3"/>
+                                <path d="M91 118q19-28 10-3t21-3q-9 16 15 1l25 4" fill="none" stroke="#3c70ab" stroke-width="2"/>
+                            </g>
+                            <rect x="173" y="75" width="94" height="48" rx="5" fill="#172238"/>
+                            <path d="M184 62h73v44h-73z" fill="#f6fbff"/>
+                            <path d="M192 72h56M192 80h47" stroke="#ccd7e5" stroke-width="3"/>
+                            <rect x="152" y="100" width="138" height="70" rx="13" fill="url(#cheque-printer)" stroke="#7c91af"/>
+                            <path d="M163 111h113" stroke="#9caec5" stroke-width="2" opacity="0.6"/>
+                            <circle cx="273" cy="119" r="6" fill="#00e8f0"/>
+                            <circle cx="273" cy="119" r="10" fill="#00e8f0" opacity="0.15"/>
+                            <path d="M164 130h14" stroke="#b9cada" stroke-width="3"/>
+                            <rect x="172" y="143" width="99" height="13" rx="4" fill="#111e32"/>
+                            <path d="M184 148h74l13 39H173z" fill="#f6fbff" stroke="#b9cde3" stroke-width="2"/>
+                            <path d="M190 157h62M187 165h68M184 174h74" stroke="#b3c7df" stroke-width="3"/>
+                            <path d="M264 62l3-17M278 70l12-12M283 82l14-3" stroke="#aeefff" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                        <div class="developer-app-copy">
+                            <h3>Easy Cheque Print</h3>
+                            <p class="developer-app-tagline">Make cheque printing simple.</p>
+                            <p class="developer-app-description">Prepare and print cheques with ease.</p>
+                        </div>
+                        <div class="developer-app-cta">
+                            <a class="developer-app-store-link" href="https://apps.microsoft.com/detail/9ncll20l8g97?hl=en-GB&amp;gl=IN" target="_blank" rel="noopener noreferrer">View on Microsoft Store <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+                            <p>Explore Easy Cheque Print</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <div class="logo">
+                    <div class="logo-wrapper">
+                        <img src="app logo - Copy.png" alt="eINV Logo" class="logo-image">
+                    </div>
+                    <span>eINV <span class="accent-text">Billing</span></span>
+                </div>
+                <p>Leading billing, inventory control, and ledger exports on Windows.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Explore</h4>
+                <a href="#overview" class="footer-nav-link">Overview</a>
+                <a href="#features" class="footer-nav-link">Features</a>
+                <a href="#business-workflow" class="footer-nav-link">Business Workflow</a>
+                <a href="#gallery" class="footer-nav-link">Gallery</a>
+                <a href="#pricing" class="footer-nav-link">Pricing</a>
+            </div>
+            <div class="footer-socials">
+                <h4>Download</h4>
+                <div class="social-icons">
+                    <a href="https://apps.microsoft.com/detail/9mxj3ctgn0th?hl=en-GB&gl=IN" target="_blank"
+                        aria-label="Microsoft Store"><i class="bi bi-windows"></i></a>
+                </div>
+            </div>
+        </div>
+        <section class="container footer-contact" aria-labelledby="contact-title">
+            <h2 id="contact-title">Contact Us</h2>
+            <h3>Email Support</h3>
+            <p>For software enquiries, technical support, subscription assistance and feedback, please contact us via email.</p>
+            <a class="contact-email" href="mailto:s.gorain2007@gmail.com">
+                <i class="bi bi-envelope" aria-hidden="true"></i>
+                <span>s.gorain2007@gmail.com</span>
+            </a>
+        </section>
+        <div class="footer-bottom">
+            <p>&copy; 2026 eINV Software Company. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Public CDN Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+
+    <!-- Unified Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            initCustomCursor();
+            initThreeJSBackground();
+            initVanillaTilt();
+            initScrollReveal();
+            initStatsCounter();
+            initInteractivePanel();
+            initSPARouting();
+            initScreenshotGallery();
+        });
+
+        /* Theme Management */
+        function initTheme() {
+            const themeToggle = document.getElementById('themeToggle');
+            const htmlEl = document.documentElement;
+
+            const savedTheme = localStorage.getItem('theme');
+            const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+            const initialTheme = savedTheme || (systemPrefersDark ? 'dark' : 'light');
+            htmlEl.setAttribute('data-theme', initialTheme);
+
+            themeToggle.addEventListener('click', () => {
+                const currentTheme = htmlEl.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+                htmlEl.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+                updateThreeJSBackgroundTheme(newTheme);
+            });
+        }
+
+        /* Custom Cursor Follower */
+        function initCustomCursor() {
+            const dot = document.querySelector('.custom-cursor-dot');
+            const outline = document.querySelector('.custom-cursor-outline');
+
+            if (!dot || !outline || dot.hidden) return;
+
+            let mouseX = 0, mouseY = 0;
+            let outlineX = 0, outlineY = 0;
+
+            window.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                dot.style.left = `${mouseX}px`;
+                dot.style.top = `${mouseY}px`;
+            });
+
+            function animateCursor() {
+                const ease = 0.15;
+                outlineX += (mouseX - outlineX) * ease;
+                outlineY += (mouseY - outlineY) * ease;
+                outline.style.left = `${outlineX}px`;
+                outline.style.top = `${outlineY}px`;
+                requestAnimationFrame(animateCursor);
+            }
+            requestAnimationFrame(animateCursor);
+
+            const hoverTargets = document.querySelectorAll('a, button, [data-tilt], .feature-card, .gallery-item-card, .pricing-card');
+            hoverTargets.forEach(target => {
+                target.addEventListener('mouseenter', () => document.body.classList.add('hovered'));
+                target.addEventListener('mouseleave', () => document.body.classList.remove('hovered'));
+            });
+        }
+
+        /* Three.js Floating Background Outlines */
+        let backgroundSceneData = {
+            renderer: null,
+            scene: null,
+            camera: null,
+            floatingObjects: []
+        };
+
+        function initThreeJSBackground() {
+            const container = document.getElementById('webgl-canvas-container');
+            if (!container || container.hidden || typeof THREE === 'undefined') return;
+
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+
+            const scene = new THREE.Scene();
+            backgroundSceneData.scene = scene;
+
+            const camera = new THREE.PerspectiveCamera(60, width / height, 0.1, 100);
+            camera.position.z = 35;
+            backgroundSceneData.camera = camera;
+
+            const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(width, height);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(renderer.domElement);
+            backgroundSceneData.renderer = renderer;
+
+            const floatingObjects = [];
+            backgroundSceneData.floatingObjects = floatingObjects;
+
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+
+            // Rupee symbol color palette (Saffron, Emerald Green, Electric Cyan, Soft Silver)
+            const colorsDark = ['#ff9933', '#22c55e', '#38bdf8', '#f1f5f9'];
+            const colorsLight = ['#ea580c', '#16a34a', '#0284c7', '#475569'];
+            backgroundSceneData.colorsDark = colorsDark;
+            backgroundSceneData.colorsLight = colorsLight;
+
+            function createRupeeTexture(color, dark) {
+                const c = document.createElement('canvas');
+                c.width = 256;
+                c.height = 256;
+                const ctx = c.getContext('2d');
+                ctx.clearRect(0, 0, 256, 256);
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                if (dark) {
+                    ctx.shadowColor = color;
+                    ctx.shadowBlur = 20;
+                } else {
+                    ctx.shadowColor = 'rgba(0, 0, 0, 0.12)';
+                    ctx.shadowBlur = 8;
+                }
+                ctx.font = '700 165px Inter, "Segoe UI", Roboto, sans-serif';
+                ctx.fillStyle = color;
+                ctx.fillText('₹', 128, 134);
+                return new THREE.CanvasTexture(c);
+            }
+
+            const activeColors = isDark ? colorsDark : colorsLight;
+            const textures = activeColors.map(c => createRupeeTexture(c, isDark));
+            backgroundSceneData.textures = textures;
+
+            const totalObjects = 28;
+            for (let i = 0; i < totalObjects; i++) {
+                const colorIdx = i % textures.length;
+                const texture = textures[colorIdx];
+                const size = Math.random() * 3.2 + 2.2;
+                const geom = new THREE.PlaneGeometry(size, size);
+                const mat = new THREE.MeshBasicMaterial({
+                    map: texture,
+                    transparent: true,
+                    opacity: isDark ? (Math.random() * 0.22 + 0.28) : (Math.random() * 0.25 + 0.35),
+                    side: THREE.DoubleSide,
+                    depthWrite: false
+                });
+                const rupeeMesh = new THREE.Mesh(geom, mat);
+
+                rupeeMesh.position.set(
+                    (Math.random() - 0.5) * 58,
+                    (Math.random() - 0.5) * 38,
+                    -Math.random() * 26
+                );
+
+                rupeeMesh.rotation.set(
+                    Math.random() * Math.PI,
+                    Math.random() * Math.PI,
+                    Math.random() * Math.PI
+                );
+
+                scene.add(rupeeMesh);
+
+                floatingObjects.push({
+                    mesh: rupeeMesh,
+                    material: mat,
+                    colorIdx: colorIdx,
+                    speedX: (Math.random() - 0.5) * 0.035,
+                    speedY: (Math.random() - 0.5) * 0.035,
+                    rotSpeedX: (Math.random() - 0.5) * 0.012,
+                    rotSpeedY: (Math.random() - 0.5) * 0.012,
+                    rotSpeedZ: (Math.random() - 0.5) * 0.008,
+                    limits: { x: 32, y: 22 }
+                });
+            }
+
+            let targetMouseX = 0;
+            let targetMouseY = 0;
+            let currentMouseX = 0;
+            let currentMouseY = 0;
+
+            window.addEventListener('mousemove', (e) => {
+                targetMouseX = (e.clientX - window.innerWidth / 2) * 0.015;
+                targetMouseY = (e.clientY - window.innerHeight / 2) * 0.015;
+            });
+
+            function animate() {
+                requestAnimationFrame(animate);
+
+                currentMouseX += (targetMouseX - currentMouseX) * 0.05;
+                currentMouseY += (targetMouseY - currentMouseY) * 0.05;
+
+                camera.position.x = currentMouseX;
+                camera.position.y = -currentMouseY;
+
+                floatingObjects.forEach(obj => {
+                    const mesh = obj.mesh;
+                    mesh.position.x += obj.speedX;
+                    mesh.position.y += obj.speedY;
+                    mesh.rotation.x += obj.rotSpeedX;
+                    mesh.rotation.y += obj.rotSpeedY;
+                    mesh.rotation.z += obj.rotSpeedZ;
+
+                    if (mesh.position.x > obj.limits.x) mesh.position.x = -obj.limits.x;
+                    else if (mesh.position.x < -obj.limits.x) mesh.position.x = obj.limits.x;
+
+                    if (mesh.position.y > obj.limits.y) mesh.position.y = -obj.limits.y;
+                    else if (mesh.position.y < -obj.limits.y) mesh.position.y = obj.limits.y;
+                });
+
+                renderer.render(scene, camera);
+            }
+            animate();
+
+            window.addEventListener('resize', () => {
+                const w = window.innerWidth;
+                const h = window.innerHeight;
+                camera.aspect = w / h;
+                camera.updateProjectionMatrix();
+                renderer.setSize(w, h);
+            });
+        }
+
+        function updateThreeJSBackgroundTheme(theme) {
+            if (!backgroundSceneData.scene || backgroundSceneData.floatingObjects.length === 0) return;
+
+            const isDark = theme === 'dark';
+            const colors = isDark ? backgroundSceneData.colorsDark : backgroundSceneData.colorsLight;
+
+            function createRupeeTexture(color, dark) {
+                const c = document.createElement('canvas');
+                c.width = 256;
+                c.height = 256;
+                const ctx = c.getContext('2d');
+                ctx.clearRect(0, 0, 256, 256);
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                if (dark) {
+                    ctx.shadowColor = color;
+                    ctx.shadowBlur = 20;
+                } else {
+                    ctx.shadowColor = 'rgba(0, 0, 0, 0.12)';
+                    ctx.shadowBlur = 8;
+                }
+                ctx.font = '700 165px Inter, "Segoe UI", Roboto, sans-serif';
+                ctx.fillStyle = color;
+                ctx.fillText('₹', 128, 134);
+                return new THREE.CanvasTexture(c);
+            }
+
+            const newTextures = colors.map(c => createRupeeTexture(c, isDark));
+            backgroundSceneData.textures = newTextures;
+
+            backgroundSceneData.floatingObjects.forEach((obj) => {
+                const newTex = newTextures[obj.colorIdx];
+                obj.mesh.material.map = newTex;
+                obj.mesh.material.opacity = isDark ? 0.35 : 0.45;
+                obj.mesh.material.needsUpdate = true;
+            });
+        }
+
+        /* Vanilla-Tilt setup */
+        function initVanillaTilt() {
+            return; // Hallmark: product screenshots stay still; integration retained below.
+            const tiltElements = document.querySelectorAll('[data-tilt]');
+            VanillaTilt.init(Array.from(tiltElements));
+        }
+
+        /* Scroll Reveals */
+        function initScrollReveal() {
+            const reveals = document.querySelectorAll('.scroll-reveal');
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.05,
+                rootMargin: '0px 0px -40px 0px'
+            });
+            reveals.forEach(el => revealObserver.observe(el));
+        }
+
+        /* Stats Counters */
+        function initStatsCounter() {
+            const counters = document.querySelectorAll('.stat-number');
+            const countObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const target = parseInt(entry.target.getAttribute('data-target'));
+                        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { entry.target.textContent = target; countObserver.unobserve(entry.target); return; }
+                        const duration = 2000;
+                        let startTime = null;
+
+                        function countAnimation(currentTime) {
+                            if (!startTime) startTime = currentTime;
+                            const progress = Math.min((currentTime - startTime) / duration, 1);
+                            const currentVal = Math.floor(progress * target);
+                            entry.target.textContent = currentVal;
+
+                            if (progress < 1) {
+                                requestAnimationFrame(countAnimation);
+                            } else {
+                                entry.target.textContent = target;
+                            }
+                        }
+                        requestAnimationFrame(countAnimation);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+            counters.forEach(counter => countObserver.observe(counter));
+        }
+
+        /* Ping Server Sandbox Control */
+        function initInteractivePanel() {
+            const pingBtn = document.getElementById('pingBtn');
+            const pingResult = document.getElementById('pingResult');
+            if (!pingBtn || !pingResult) return;
+
+            pingBtn.addEventListener('click', () => {
+                pingResult.textContent = 'Testing connection...';
+                pingBtn.disabled = true;
+
+                setTimeout(() => {
+                    const delay = Math.floor(Math.random() * 32) + 8;
+                    pingResult.textContent = `Preview complete (${delay}ms simulated)`;
+                    pingResult.style.color = 'inherit';
+                    pingBtn.disabled = false;
+                    setTimeout(() => { pingResult.style.color = ''; }, 2000);
+                }, 1100);
+            });
+        }
+
+        /* SPA Routing System */
+        function initSPARouting() {
+            const overview = document.getElementById('overview-view');
+            const pricing = document.getElementById('pricing-view');
+            const navLinks = document.querySelectorAll('.nav-link, .footer-nav-link');
+
+            function navigateToHash() {
+                const hash = window.location.hash;
+                const showPricing = hash === '#pricing';
+                const changedView = showPricing !== pricing.classList.contains('active');
+                overview.classList.toggle('active', !showPricing);
+                pricing.classList.toggle('active', showPricing);
+
+                navLinks.forEach(link => {
+                    const current = link.getAttribute('href') === (hash || '#overview');
+                    link.classList.toggle('active', current);
+                    if (current) {
+                        link.setAttribute('aria-current', 'location');
+                    } else {
+                        link.removeAttribute('aria-current');
+                    }
+                });
+
+                if (showPricing || (!hash && changedView)) {
+                    window.scrollTo({ top: 0, behavior: 'instant' });
+                } else if (hash) {
+                    document.getElementById(hash.slice(1))?.scrollIntoView();
+                }
+            }
+
+            window.addEventListener('hashchange', navigateToHash);
+            navigateToHash();
+        }
+
+        /* Screenshot enlargement with direct image links as a fallback. */
+        function initScreenshotGallery() {
+            const gallery = document.getElementById('gallery');
+            const dialog = document.getElementById('screenshotDialog');
+            if (typeof dialog.showModal !== 'function') return;
+
+            const title = document.getElementById('screenshotTitle');
+            const image = document.getElementById('screenshotImage');
+            const fullSizeLink = document.getElementById('screenshotFullSize');
+            let trigger;
+
+            gallery.addEventListener('click', event => {
+                const link = event.target.closest('[data-screenshot]');
+                if (!link || event.defaultPrevented || event.button !== 0 ||
+                    event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+                event.preventDefault();
+                trigger = link;
+                title.textContent = link.querySelector('.img-badge').textContent;
+                image.alt = `eINV-Billing screenshot: ${title.textContent}`;
+                image.src = link.href;
+                fullSizeLink.href = link.href;
+                dialog.showModal();
+            });
+
+            dialog.addEventListener('click', event => {
+                if (event.target === dialog) dialog.close();
+            });
+            dialog.addEventListener('close', () => {
+                trigger?.focus({ preventScroll: true });
+            });
+        }
+    </script>
 </body>
+
 </html>
